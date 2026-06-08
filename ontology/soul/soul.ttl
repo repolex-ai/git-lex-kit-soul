@@ -7,7 +7,7 @@
 <https://repolex.ai/ontology/kit/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.6" .
+    owl:versionInfo "0.7" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -41,6 +41,63 @@ soul:SkillLevelValue a rdfs:Datatype ;
 
 soul:SkillInvocabilityValue a rdfs:Datatype ;
     owl:oneOf ("user" "agent" "both") .
+
+soul:WrittenFromValue a rdfs:Datatype ;
+    owl:oneOf ("claude" "hermes" "gemini" "unknown") .
+
+soul:memoryWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this memory was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:journalWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this journal was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:noteWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this note was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Note ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:textureWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this texture was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Texture ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:dreamWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this dream was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Dream ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:explorationWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this exploration was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:decisionWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this decision was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Decision ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:friendWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this friend entry was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Friend ;
+    rdfs:range soul:WrittenFromValue .
+
+soul:taskWrittenFrom a owl:DatatypeProperty ;
+    rdfs:label "written from" ;
+    rdfs:comment "The agent harness substrate this task was authored from. Auto-populated by `git lex save`." ;
+    rdfs:domain soul:Task ;
+    rdfs:range soul:WrittenFromValue .
 
 soul:Soul a owl:Class ;
     rdfs:subClassOf lex-o:Information ;
