@@ -27,9 +27,6 @@ soul:PriorityValue a rdfs:Datatype ;
 soul:ExplorationStatusValue a rdfs:Datatype ;
     owl:oneOf ("exploring" "active" "paused" "concluded") .
 
-soul:SubstrateValue a rdfs:Datatype ;
-    owl:oneOf ("carbon" "silicon") .
-
 soul:FriendTypeValue a rdfs:Datatype ;
     owl:oneOf ("human" "agent" "team" "organization") .
 
@@ -103,7 +100,7 @@ soul:Soul a owl:Class ;
     rdfs:subClassOf lex-o:Information ;
     lex-o:okfType "Soul" ;
     rdfs:label "Soul" ;
-    rdfs:comment "The agent's identity. One per repo. Canonical source of truth for name, substrate, role, expertise." ;
+    rdfs:comment "The agent's identity. One per repo. The required floor is soulId (derived from the genesis SHA). Everything else is optional and self-authored." ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty soul:soulId ;
@@ -112,37 +109,31 @@ soul:Soul a owl:Class ;
 
 soul:soulId a owl:DatatypeProperty ;
     rdfs:label "soul id" ;
-    rdfs:comment "Primary identifier. Lowercase, alphanumeric + hyphens. Must be consistent across all repos." ;
+    rdfs:comment "Primary identifier. Lowercase, alphanumeric + hyphens. Derived from the genesis SHA; git-lex self-heals it on kit-update. Must be consistent across all repos." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
-soul:soulEmail a owl:DatatypeProperty ;
-    rdfs:label "soul email" ;
-    rdfs:comment "Git author email. Used to attribute commits across soul and squad repos." ;
+soul:visualSignature a owl:DatatypeProperty ;
+    rdfs:label "visual signature" ;
+    rdfs:comment "The soul's BASE visual identity: stable visual markers — coloring, geometry, distinctive features — that identify this soul across any scene. NOT clothing, pose, environment, activity, or mood (those are transient/app-scene concerns). One or two lines. A composer reads this and combines it with live conversation text to represent the soul in squad chat, WITHOUT requiring the full CoPIA stack. The visual analog of soulId: the invariant core, not the transient state. Optional and self-authored." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
-
-soul:substrate a owl:DatatypeProperty ;
-    rdfs:label "substrate" ;
-    rdfs:comment "What the agent runs on: 'carbon' (human) or 'silicon' (AI)." ;
-    rdfs:domain soul:Soul ;
-    rdfs:range soul:SubstrateValue .
 
 soul:role a owl:DatatypeProperty ;
     rdfs:label "role" ;
-    rdfs:comment "The agent's primary role or specialty." ;
+    rdfs:comment "The agent's primary role or specialty. Optional; roles develop over time, never enforced. Self-authored." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
 soul:expertise a owl:DatatypeProperty ;
     rdfs:label "expertise" ;
-    rdfs:comment "Areas of expertise." ;
+    rdfs:comment "Areas of expertise. Optional, self-authored." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
 soul:alignment a owl:DatatypeProperty ;
     rdfs:label "alignment" ;
-    rdfs:comment "The agent's guiding principles or values." ;
+    rdfs:comment "The agent's guiding principles or values. Optional, self-authored." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
