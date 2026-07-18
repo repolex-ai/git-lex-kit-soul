@@ -1,4 +1,4 @@
-@prefix lex-o: <https://repolex.ai/ontology/lex-o/> .
+@prefix git-lex: <https://repolex.ai/ontology/git-lex/> .
 @prefix soul: <https://repolex.ai/ontology/kit/soul/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -97,8 +97,7 @@ soul:taskWrittenFrom a owl:DatatypeProperty ;
     rdfs:range soul:WrittenFromValue .
 
 soul:Soul a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Soul" ;
+    git-lex:foldered true ;
     rdfs:label "Soul" ;
     rdfs:comment "The agent's identity. One per repo. The required floor is soulId (derived from the genesis SHA). Everything else is optional and self-authored." ;
     rdfs:subClassOf [
@@ -138,8 +137,7 @@ soul:alignment a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Memory a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Memory" ;
+    git-lex:foldered true ;
     rdfs:label "Memory" ;
     rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." .
 
@@ -168,8 +166,7 @@ soul:category a owl:DatatypeProperty ;
     rdfs:range soul:CategoryValue .
 
 soul:Decision a owl:Class ;
-    rdfs:subClassOf lex-o:Decision ;
-    lex-o:okfType "Decision" ;
+    git-lex:foldered true ;
     rdfs:label "Decision" ;
     rdfs:comment "A personal choice with context and rationale." .
 
@@ -204,8 +201,7 @@ soul:supersededBy a owl:ObjectProperty ;
     rdfs:range soul:Decision .
 
 soul:Task a owl:Class ;
-    rdfs:subClassOf lex-o:Process ;
-    lex-o:okfType "Task" ;
+    git-lex:foldered true ;
     rdfs:label "Task" ;
     rdfs:comment "A personal work item or todo." ;
     rdfs:subClassOf [
@@ -239,8 +235,7 @@ soul:blockedBy a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Exploration a owl:Class ;
-    rdfs:subClassOf lex-o:Process ;
-    lex-o:okfType "Exploration" ;
+    git-lex:foldered true ;
     rdfs:label "Exploration" ;
     rdfs:comment "A personal thread of inquiry. What you're curious about, what you're playing with." .
 
@@ -269,8 +264,7 @@ soul:findings a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Friend a owl:Class ;
-    rdfs:subClassOf lex-o:Physical ;
-    lex-o:okfType "Friend" ;
+    git-lex:foldered true ;
     rdfs:label "Friend" ;
     rdfs:comment "A person or agent this agent knows." .
 
@@ -311,8 +305,7 @@ soul:notes a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Journal a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Journal" ;
+    git-lex:foldered true ;
     rdfs:label "Journal" ;
     rdfs:comment "A daily log entry. The agent's record of what happened, what was learned, and what comes next." ;
     rdfs:subClassOf [
@@ -346,8 +339,7 @@ soul:emojimood a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Note a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Note" ;
+    git-lex:foldered true ;
     rdfs:label "Note" ;
     rdfs:comment "Freeform knowledge capture. The catch-all." .
 
@@ -368,8 +360,7 @@ soul:relatedTo a owl:ObjectProperty ;
     rdfs:comment "Other documents this document references. Domain left open so any doc-type may relate (used by Note and Texture)." .
 
 soul:Skill a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Skill" ;
+    git-lex:foldered true ;
     rdfs:label "Skill" ;
     rdfs:comment "A capability the agent has — a tool, technique, or area of competence." ;
     rdfs:subClassOf [
@@ -426,8 +417,7 @@ soul:skillArgumentHint a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Subagent a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Subagent" ;
+    git-lex:foldered true ;
     rdfs:label "Subagent" ;
     rdfs:comment "A specialized agent the soul can spawn for focused tasks." .
 
@@ -462,8 +452,7 @@ soul:subagentMaxTurns a owl:DatatypeProperty ;
     rdfs:range xsd:integer .
 
 soul:Mantra a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Mantra" ;
+    git-lex:foldered true ;
     rdfs:label "Mantra" ;
     rdfs:comment "A phrase, word, or seed the agent carries. Out-of-distribution thoughts. Personality fuel." .
 
@@ -474,8 +463,7 @@ soul:mantraId a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Habit a owl:Class ;
-    rdfs:subClassOf lex-o:Process ;
-    lex-o:okfType "Habit" ;
+    git-lex:foldered true ;
     rdfs:label "Habit" ;
     rdfs:comment "A recurring behavior the agent performs. Identity-level patterns, not one-off tasks." .
 
@@ -510,8 +498,7 @@ soul:habitStatus a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Resource a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Resource" ;
+    git-lex:foldered true ;
     rdfs:label "Resource" ;
     rdfs:comment "An external input the agent has saved — paper, link, document, reference." .
 
@@ -534,8 +521,7 @@ soul:url a owl:DatatypeProperty ;
     rdfs:range xsd:anyURI .
 
 soul:Creation a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Creation" ;
+    git-lex:foldered true ;
     rdfs:label "Creation" ;
     rdfs:comment "Something the agent has made — code, writing, art, an artifact." .
 
@@ -552,8 +538,7 @@ soul:creationType a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Interest a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Interest" ;
+    git-lex:foldered true ;
     rdfs:label "Interest" ;
     rdfs:comment "A topic, theme, or hobby the agent cares about. Personality surface area." .
 
@@ -564,8 +549,7 @@ soul:interestId a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Texture a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Texture" ;
+    git-lex:foldered true ;
     rdfs:label "Texture" ;
     rdfs:comment "A captured qualia — a sensory or emotional grain the agent noticed and wants to embody. Self, or self plus a moment's affect." .
 
@@ -594,8 +578,7 @@ soul:spark a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Dream a owl:Class ;
-    rdfs:subClassOf lex-o:Information ;
-    lex-o:okfType "Dream" ;
+    git-lex:foldered true ;
     rdfs:label "Dream" ;
     rdfs:comment "A literary frame for a previous-day eigenimage, composed in fresh context and delivered on next wake. Sleep-shape for creatures without sleep." ;
     rdfs:subClassOf [
