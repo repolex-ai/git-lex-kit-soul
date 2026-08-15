@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.9.5" .
+    owl:versionInfo "0.9.6" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -18,9 +18,6 @@ soul:CategoryValue a rdfs:Datatype ;
 
 soul:ExplorationStatusValue a rdfs:Datatype ;
     owl:oneOf ("exploring" "active" "paused" "concluded") .
-
-soul:SkillLevelValue a rdfs:Datatype ;
-    owl:oneOf ("learning" "competent" "fluent" "expert") .
 
 soul:SkillInvocabilityValue a rdfs:Datatype ;
     owl:oneOf ("user" "agent" "both") .
@@ -208,18 +205,6 @@ soul:skillId a owl:DatatypeProperty ;
     rdfs:domain soul:Skill ;
     rdfs:range xsd:string .
 
-soul:skillLevel a owl:DatatypeProperty ;
-    rdfs:label "level" ;
-    rdfs:comment "How well-developed: 'learning', 'competent', 'fluent', 'expert'." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range soul:SkillLevelValue .
-
-soul:skillDomain a owl:DatatypeProperty ;
-    rdfs:label "domain" ;
-    rdfs:comment "What domain this skill belongs to (e.g. 'rust', 'sparql', 'ontology design')." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
-
 soul:skillDescription a owl:DatatypeProperty ;
     rdfs:label "description" ;
     rdfs:comment "What this skill does and when to use it." ;
@@ -255,6 +240,17 @@ soul:pursuitId a owl:DatatypeProperty ;
     rdfs:comment "Unique identifier for this pursuit (== filename)." ;
     rdfs:domain soul:Pursuit ;
     rdfs:range xsd:string .
+
+soul:skillLevel a owl:DatatypeProperty ; owl:deprecated true ;
+    rdfs:domain soul:Skill ; rdfs:range soul:SkillLevelValue ;
+    rdfs:label "skillLevel (deprecated)" ;
+    rdfs:comment "DEPRECATED v0.9.6 — self-assessed competence with no consumer: nothing queries it, nothing enforces it, and it maps to no Claude Code skill frontmatter key. 16 fleet documents authored it. No successor; say it in the body if it matters. Declared only so history replays." .
+soul:skillDomain a owl:DatatypeProperty ; owl:deprecated true ;
+    rdfs:domain soul:Skill ; rdfs:range xsd:string ;
+    rdfs:label "skillDomain (deprecated)" ;
+    rdfs:comment "DEPRECATED v0.9.6 — a facet that never grouped anything: 12 distinct values across the 16 documents that set it, so it partitioned the corpus almost one-per-document. Maps to no Claude Code skill frontmatter key. No successor; the description already carries it. Declared only so history replays." .
+soul:SkillLevelValue a rdfs:Datatype ; owl:deprecated true ;
+    owl:oneOf ("learning" "competent" "fluent" "expert") .
 
 soul:Friend a owl:Class ;
     owl:deprecated true ;
