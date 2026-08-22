@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.9.8" .
+    owl:versionInfo "0.10.0" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -108,6 +108,12 @@ soul:explorationStatus a owl:DatatypeProperty ;
     rdfs:comment "Status: 'exploring', 'active', 'paused', 'concluded'." ;
     rdfs:domain soul:Exploration ;
     rdfs:range soul:ExplorationStatusValue .
+
+soul:relatedToPursuitId a owl:ObjectProperty ;
+    rdfs:label "relatedToPursuitId" ;
+    rdfs:comment "The Pursuit this Exploration advances — value is the target's bare pursuitId, not a path. Multi-valued — one YAML list item each; do not repeat the key." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range soul:Pursuit .
 
 soul:hypothesis a owl:DatatypeProperty ;
     rdfs:label "hypothesis" ;
