@@ -111,9 +111,9 @@ soul:explorationStatus a owl:DatatypeProperty ;
 
 soul:relatedToPursuitId a owl:ObjectProperty ;
     rdfs:label "relatedToPursuitId" ;
-    rdfs:comment "The Pursuit this Exploration advances — value is the target's bare pursuitId, not a path. Multi-valued — one YAML list item each; do not repeat the key." ;
+    rdfs:comment "The Pursuit this Exploration advances, written <soul/Pursuit/identifier>. Multi-valued — one YAML list item each; do not repeat the key." ;
     rdfs:domain soul:Exploration ;
-    rdfs:range soul:Pursuit .
+    rdfs:range git-lex:Thing .
 
 soul:hypothesis a owl:DatatypeProperty ;
     rdfs:label "hypothesis" ;
