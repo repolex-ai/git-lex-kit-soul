@@ -8,7 +8,7 @@
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.10.0" .
+    owl:versionInfo "0.11.0" .
 
 soul:ConfidenceValue a rdfs:Datatype ;
     owl:oneOf ("certain" "likely" "hypothesis" "hunch") .
@@ -23,6 +23,7 @@ soul:SkillInvocabilityValue a rdfs:Datatype ;
     owl:oneOf ("user" "agent" "both") .
 
 soul:Soul a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
     rdfs:label "Soul" ;
     rdfs:comment "The agent's identity. One per repo, at the repo root as SOUL.md. The required floor is soulId (derived from the genesis SHA). Everything else is optional and self-authored." ;
     rdfs:subClassOf [
@@ -33,7 +34,7 @@ soul:Soul a owl:Class ;
 
 soul:soulId a owl:DatatypeProperty ;
     rdfs:label "soul id" ;
-    rdfs:comment "Primary identifier: the BARE 40-hex genesis SHA of the soul repo (git rev-list --max-parents=0 HEAD) — no wrapper, no prefix (urn:soul: is retired, Rob-ruled 2026-08-01). Derived, never hand-authored; git-lex self-heals it on kit-update, so it cannot drift. The soul's IRI derives from it: https://repolex.ai/soul/Soul/<soulId>. Identity is the sha, so a soul keeps its identity across renames; the human-facing name is soul:name/prose, never the key." ;
+    rdfs:comment "Primary identifier: the BARE 40-hex genesis SHA of the soul repo (git rev-list --max-parents=0 HEAD) — no wrapper, no prefix (urn:soul: is retired, Rob-ruled 2026-08-01). Derived, never hand-authored; git-lex self-heals it on kit-update, so it cannot drift. The soul's IRI derives from it: https://repolex.ai/soul/Soul/<soulId>. Identity is the sha, so a soul keeps its identity across renames; the human-facing name is git-lex:title (Soul is a git-lex:Thing as of v0.11), never the key." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
@@ -108,12 +109,6 @@ soul:explorationStatus a owl:DatatypeProperty ;
     rdfs:comment "Status: 'exploring', 'active', 'paused', 'concluded'." ;
     rdfs:domain soul:Exploration ;
     rdfs:range soul:ExplorationStatusValue .
-
-soul:relatedToPursuitId a owl:ObjectProperty ;
-    rdfs:label "relatedToPursuitId" ;
-    rdfs:comment "The Pursuit this Exploration advances, written <soul/Pursuit/identifier>. Multi-valued — one YAML list item each; do not repeat the key." ;
-    rdfs:domain soul:Exploration ;
-    rdfs:range git-lex:Thing .
 
 soul:hypothesis a owl:DatatypeProperty ;
     rdfs:label "hypothesis" ;
