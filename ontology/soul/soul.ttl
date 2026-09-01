@@ -191,7 +191,7 @@ soul:emojimood a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
 soul:Note a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
+    rdfs:subClassOf git-lex:Note ;
     git-lex:foldered true ;
     rdfs:label "Note" ;
     rdfs:comment "Freeform knowledge capture — the place for anything with no other home. That promise is load-bearing: when in doubt, write a Note; never hesitate over where something goes. A note that belongs to a topic links to the Pursuit it serves (a markdown link in the body) — categorization is edges, not fields." .
@@ -213,7 +213,7 @@ soul:relatedTo a owl:ObjectProperty ;
     rdfs:comment "Other documents this document references. Domain left open so any doc-type may relate." .
 
 soul:Skill a owl:Class ;
-    rdfs:subClassOf git-lex:Thing ;
+    rdfs:subClassOf git-lex:Skill ;
     git-lex:foldered true ;
     rdfs:label "Skill" ;
     rdfs:comment "A capability the agent has — a tool, technique, or area of competence." ;
