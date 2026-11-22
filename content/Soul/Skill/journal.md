@@ -1,10 +1,10 @@
 ---
-soul.Skill.skillId: "journal"
 soul.Skill.id: <soul/Skill/journal>
-soul.Skill.skillDescription: "Write or read your daily journal entry. Use at start of session (read) and before compaction (write). One entry per day."
-soul.Skill.skillInvocability: "both"
-soul.Skill.skillAllowedTools: "Read Write Glob Bash"
-soul.Skill.skillArgumentHint: "[read|write|status]"
+soul.Skill.description: "Write or read your daily journal entry. Use at start of session (read) and before compaction (write). One entry per day."
+soul.Skill.invocability: "both"
+soul.Skill.allowedTools: "Read Write Glob Bash"
+soul.Skill.argumentHint: "[read|write|status]"
+soul.Skill.kitManaged: true
 ---
 
 # Journal Skill

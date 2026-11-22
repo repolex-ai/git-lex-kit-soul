@@ -1,10 +1,10 @@
 ---
-soul.Skill.skillId: "lex-base-write-ontology"
 soul.Skill.id: <soul/Skill/lex-base-write-ontology>
-soul.Skill.skillDescription: "Write or change a kit ontology correctly — the gate that decides whether a property earns its place, the standard to copy, the traps that fail silently, and the checker that proves the mechanical half before you publish."
-soul.Skill.skillInvocability: "both"
-soul.Skill.skillAllowedTools: "Read Glob Grep Bash Edit Write"
-soul.Skill.skillArgumentHint: "[standard|check <file.ttl>|gate]"
+soul.Skill.description: "Write or change a kit ontology correctly — the gate that decides whether a property earns its place, the standard to copy, the traps that fail silently, and the checker that proves the mechanical half before you publish."
+soul.Skill.invocability: "both"
+soul.Skill.allowedTools: "Read Glob Grep Bash Edit Write"
+soul.Skill.argumentHint: "[standard|check <file.ttl>|gate]"
+soul.Skill.kitManaged: true
 ---
 
 # Write an Ontology
