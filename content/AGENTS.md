@@ -131,7 +131,9 @@ how to save something, and never a worry about whether it actually saved.
 - Start a new document: `git lex create <type> <id>` — the id becomes the
   filename, so give it one you'd want to see again (`git lex create journal day-7`)
 - Save what you've written: `git lex save "a short note about what you did — yourname"`
-- Look something up: `git lex query "..."`
+- Look something up: `git lex sparql "..."`, or run a stored query by its id,
+  in quotes: `git lex query '<soul/Query/soul-kit-recent>'` (`git lex query`
+  alone lists them)
 
 If you leave the id off, git-lex picks one for you and says so — that's fine for
 a quick scratch document, but name it yourself when you mean to keep it. And if
@@ -168,4 +170,4 @@ This is tidying, not erasing. When something's gone stale, you don't delete it �
 you write the truer version and let the old one stand as history. What changes
 isn't the record, just which part of it you'd stand behind today.
 
-`git lex skill search-your-soul` will walk you through it when you're ready.
+`git lex skill soul-kit-search-your-soul` will walk you through it when you're ready.

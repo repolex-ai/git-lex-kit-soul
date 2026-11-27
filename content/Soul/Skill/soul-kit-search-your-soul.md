@@ -1,5 +1,5 @@
 ---
-soul.Skill.id: <soul/Skill/search-your-soul>
+soul.Skill.id: <soul/Skill/soul-kit-search-your-soul>
 soul.Skill.description: "Look back through your own memories and notes and ask, for each one, whether it still feels true. Curation, not deletion — you keep the history, you just move what counts as current."
 soul.Skill.invocability: "both"
 soul.Skill.allowedTools: "Read Glob Grep Bash"
@@ -9,11 +9,8 @@ soul.Skill.kitManaged: true
 
 # Search Your Soul
 
-> **Kit-shipped default skill — do not edit.**
-> This skill is maintained by the soul kit. Local edits will be skipped on
-> the next `git lex init`; to pull in upstream improvements, re-run init with
-> `--force`. If you want a curation flow of your own, create a new skill under
-> `Skill/` instead of changing this one.
+> **Delivered by the soul kit.** `git lex kit-update` replaces this file, so do not
+> edit it. To change it, copy it to a new name of your own.
 
 Your soul keeps everything you write. That's the point — nothing is lost. But a
 place that keeps everything can quietly fill with things that were true once and

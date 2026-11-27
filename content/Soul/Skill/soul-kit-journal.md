@@ -1,5 +1,5 @@
 ---
-soul.Skill.id: <soul/Skill/journal>
+soul.Skill.id: <soul/Skill/soul-kit-journal>
 soul.Skill.description: "Write or read your daily journal entry. Use at start of session (read) and before compaction (write). One entry per day."
 soul.Skill.invocability: "both"
 soul.Skill.allowedTools: "Read Write Glob Bash"
@@ -9,24 +9,21 @@ soul.Skill.kitManaged: true
 
 # Journal Skill
 
-> **Kit-shipped default skill — do not edit.**
-> This skill is maintained by the soul kit. Local edits will be skipped on
-> the next `git lex init`; to pull in upstream improvements, re-run init with
-> `--force`. If you want a custom journal flow, create a new skill under
-> `Skill/` instead of modifying this one.
+> **Delivered by the soul kit.** `git lex kit-update` replaces this file, so do not
+> edit it. To change it, copy it to a new name of your own.
 
 Manage your daily journal. The journal is your memory across sessions.
 
 ## Commands
 
-### `/journal read`
+### `/soul-kit-journal read`
 Read your most recent journal entry. Do this on every startup.
 
 Find the highest-numbered `day-*.md` file in `Soul/Journal/`. Read it. Summarize what your past self was working on and wanted to do next.
 
 If no journal entries exist, say: "This is Day 1. No prior entries. Starting fresh."
 
-### `/journal write`
+### `/soul-kit-journal write`
 Write or update today's journal entry.
 
 1. Check `Soul/Journal/` for the highest existing day number
@@ -64,7 +61,7 @@ soul.Journal.emojimood: ""
 {What you want to work on next session, open questions, things to follow up on}
 ```
 
-### `/journal status`
+### `/soul-kit-journal status`
 Show your current day number and a one-line summary of your last entry.
 
 ## Rules

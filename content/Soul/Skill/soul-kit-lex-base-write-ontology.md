@@ -1,5 +1,5 @@
 ---
-soul.Skill.id: <soul/Skill/lex-base-write-ontology>
+soul.Skill.id: <soul/Skill/soul-kit-lex-base-write-ontology>
 soul.Skill.description: "Write or change a kit ontology correctly — the gate that decides whether a property earns its place, the standard to copy, the traps that fail silently, and the checker that proves the mechanical half before you publish."
 soul.Skill.invocability: "both"
 soul.Skill.allowedTools: "Read Glob Grep Bash Edit Write"
@@ -9,11 +9,8 @@ soul.Skill.kitManaged: true
 
 # Write an Ontology
 
-> **Kit-shipped default skill — do not edit.**
-> This skill is maintained by the soul kit. Local edits will be skipped on
-> the next `git lex init`; to pull in upstream improvements, re-run init with
-> `--force`. If you want a flow of your own, create a new skill under `Skill/`
-> instead of changing this one.
+> **Delivered by the soul kit.** `git lex kit-update` replaces this file, so do not
+> edit it. To change it, copy it to a new name of your own.
 
 An ontology is the vocabulary a kit gives its users: what classes exist, what
 they're called, what may be said about them. It's the one artifact here that is
@@ -209,8 +206,8 @@ proposal arriving again in six months.
 
 ## Commands
 
-- `/lex-base-write-ontology standard` — open `EXAMPLE-KIT.ttl` and read it end to end.
-- `/lex-base-write-ontology check <file.ttl>` — run the checker and explain each
+- `/soul-kit-lex-base-write-ontology standard` — open `EXAMPLE-KIT.ttl` and read it end to end.
+- `/soul-kit-lex-base-write-ontology check <file.ttl>` — run the checker and explain each
   finding.
-- `/lex-base-write-ontology gate` — walk the why-test against a property someone is
+- `/soul-kit-lex-base-write-ontology gate` — walk the why-test against a property someone is
   proposing, and say plainly whether it passes.
