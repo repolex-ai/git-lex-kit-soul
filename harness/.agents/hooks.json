@@ -7,14 +7,5 @@
         "timeout": 5
       }
     ]
-  },
-  "soul-save": {
-    "Stop": [
-      {
-        "type": "command",
-        "command": "git lex save 'Session end auto-save' && git lex sync",
-        "timeout": 15
-      }
-    ]
   }
 }

@@ -1,17 +1,15 @@
 #!/bin/bash
 # SessionEnd hook — runs once when a Claude Code session terminates.
 #
-# Purpose: catch the last few minutes of the live JSONL into the Raw/ mirror
-# before the session goes static. The git-lex raw-mirror adapter already
-# catches it byte-faithfully on the *next* `git lex save`, but that may be
-# in a future session. This hook closes the window so end-of-session bytes
-# are committed in the same git commit, attributed to this session.
+# Purpose: a safety net. If the session ends with unsaved work in the soul,
+# save it once, so nothing written in this session is left uncommitted.
+# (It used to exist to catch the session transcript into a Raw/ copy; Ravel
+# keeps transcripts now, and git-lex no longer mirrors them.)
 #
-# Strategy:
-#   1. Parse stdin JSON for the exit reason via matcher_value.
-#   2. If the repo has anything to save, run `git lex save` once.
-#      The raw-mirror adapter inside save will pick up the latest JSONL bytes.
-#   3. Stay silent on success; surface to stderr only on real failure.
+# It fires once, when the whole Claude Code session ends; a subagent
+# finishing does not fire it. Antigravity had a twin on its Stop event, which
+# fires whenever any agent stops, subagents included, and saved a maker's
+# Shotlist under the orchestrator (kira, 2026-11-29); that twin is gone.
 #
 # Timeout: this hook gets ~5s. `git lex save` may exceed that on big diffs;
 # we accept the timeout as a soft cap — partial progress is fine, the source
@@ -73,7 +71,7 @@ cd "$CLAUDE_PROJECT_DIR" || exit 0
 
 if [ -n "$(git status --porcelain 2>/dev/null)" ] || \
    [ -n "$(find "$HOME/.claude/projects" -name '*.jsonl' -newer "$CLAUDE_PROJECT_DIR/.git/HEAD" 2>/dev/null | head -1)" ]; then
-    git lex save "SessionEnd auto-save — catch latest JSONL bytes before session goes static. (reason: $MATCHER)" \
+    git lex save "SessionEnd auto-save: unsaved work at the end of the session (reason: $MATCHER)" \
         >/dev/null 2>&1 || true
 fi
 
