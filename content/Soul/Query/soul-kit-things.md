@@ -1,5 +1,4 @@
 ---
-type: Query
 soul.Query.id: <soul/Query/soul-kit-things>
 soul.Query.title: "Everything in this repo, by class"
 soul.Query.description: "Counts every distinct typed thing in the repository — documents, commits, files, facts of every class."

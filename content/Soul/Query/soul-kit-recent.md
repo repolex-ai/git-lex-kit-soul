@@ -1,5 +1,4 @@
 ---
-type: Query
 soul.Query.id: <soul/Query/soul-kit-recent>
 soul.Query.title: "What changed lately"
 soul.Query.description: "Current documents ordered by their last change (updatedDate), newest first."
