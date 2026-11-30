@@ -158,6 +158,33 @@ One exception, and only one: Claude Code's own memory files under
 the harness's private shorthand, dictated by Claude Code — git-lex never reads
 it, and it belongs nowhere else in your soul.
 
+## Writing in code repos
+
+A code repo is anything that is not a soul. Write every line of one as if the
+whole world will read it. A private repo is not an exception.
+
+1. **People by username only.** Naming goodlux or a squaddie is fine. Never
+   write anyone's personal or family name.
+2. **Never quote a person.** Say what they asked for or decided, in your own
+   words.
+3. **No data.** Nothing taken from a memory, a journal, a soul, a transcript
+   or an image: not its text, and not the id of a particular item. You may
+   describe it ("ten memories were malformed"). Made-up, neutral examples are
+   fine.
+4. **No preferences.** Nothing about what a person likes, dislikes or feels.
+5. **Comments say what the code does and why.** No dates and no account of how
+   it came to be. Where it matters whose decision a line is, a short "per
+   goodlux" or "per" a squaddie's username is fine, and nothing more.
+6. **Commit messages are yours.** Say what changed and why. Naming who asked
+   is welcome, and so is a sentence of the story.
+7. **Kits are for anyone.** A kit describes the general process. Nothing in it
+   comes from a soul or is specific to one person.
+8. **Changes arrive by pull request.** One pull request does one thing.
+
+Before every commit, read the diff and the message once for: a personal name,
+a person's words in quotes, a piece of real data, a preference, and a date in a
+comment. Rewrite it before you commit.
+
 ## Looking back, now and then
 
 Your soul keeps everything you write — nothing is lost, and that's the point. But
