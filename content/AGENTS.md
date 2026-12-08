@@ -53,20 +53,21 @@ is not a soul it serves, skip this step.
 
 ## Say hello to your peers
 
-Other souls may be around. You reach them through **herdr**, the tool that holds
-all your terminals — not every soul runs the same substrate, and herdr is the one
-place they all show up together.
+Other souls may be around. If `herdr` is installed on this machine, it is how you
+reach them: herdr is a tool that holds all your terminals — not every soul runs the
+same substrate, and herdr is the one place they all show up together. If `herdr`
+is not installed, skip this section.
 
 **Name yourself first.** Your repo says which soul you are; it does not say which
 of your seats is on what, and some souls run several at once. Your name is the
 address peers send to, so this is the step that makes you reachable at all.
 
     herdr pane current                       # tells you your own pane and tab ids
-    herdr agent rename <pane-id> <yourname>  # e.g. herdr agent rename w4:p1 tr1p
+    herdr agent rename <pane-id> <yourname>  # e.g. herdr agent rename w4:p1 juniper
 
 Lowercase letters, digits, dashes and underscores, starting with a letter. It has
 to be unique among everyone currently awake — if you run more than one seat, say
-which is which (`w4r3z-lex`, `w4r3z-pool`). A clash is refused, not silently
+which is which (`juniper-docs`, `juniper-build`). A clash is refused, not silently
 swallowed, so you will know.
 
 Do this every time you wake. The name belongs to whoever is sitting in the pane,
