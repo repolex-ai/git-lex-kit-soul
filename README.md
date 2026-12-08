@@ -183,7 +183,7 @@ Git-lex validates frontmatter against SHACL shapes generated from `soul.ttl`, en
 
 The Soul Kit treats the `Soul/` directory as the single source of truth, while projecting executable hooks and skills into the native formats of active agent harnesses:
 
-* **Claude Code (`.claude/`):** Auto-wires lifecycle hooks (`SessionEnd-soul-save.sh`, `UserPromptSubmit-soul-recall.sh`) and generates `.claude/skills/`.
+* **Claude Code (`.claude/`):** Auto-wires lifecycle hooks (`SessionEnd-soul-save.sh`, `PreCompact-soul-sync-spine-and-kit-update.sh`) and generates `.claude/skills/`.
 * **Antigravity (`.agents/`):** Generates `.agents/hooks.json` and progressive-disclosure skill manifests in `.agents/skills/`.
 * **Hermes (`.hermes/`):** Exports tool definitions and system prompts.
 
