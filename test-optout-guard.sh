@@ -23,51 +23,50 @@ TD="$(mktemp -d)"
 trap 'rm -rf "$TD"' EXIT
 mkdir -p "$TD/.claude/hooks"
 
-# The recall hook is the sharpest test: it writes recall context to STDOUT, so a disable
-# must produce EXACTLY empty stdout (a stray byte would pollute the injected prompt).
-RECALL="UserPromptSubmit-soul-recall.sh"
-cp "$HOOKS/$RECALL" "$TD/.claude/hooks/$RECALL"
-# Stand-in memory-recall.py: emits a marker so we can see whether the hook body ran.
-cat > "$TD/.claude/memory-recall.py" <<'PY'
-import sys
-sys.stdin.read()
-print("RECALL_RAN")
-PY
+# The guard is the same block in every shipped hook. It is lifted out of one of them into
+# a stand-in hook whose only other line prints a marker, so the test sees whether the body
+# ran without running a real hook's work. A disabled hook must print nothing at all.
+HOOK="SessionEnd-soul-save.sh"
+{
+    echo '#!/bin/bash'
+    sed -n '/kit-hook opt-out guard (managed/,/end kit-hook opt-out guard/p' "$HOOKS/$HOOK"
+    echo 'echo HOOK_RAN'
+} > "$TD/.claude/hooks/$HOOK"
 
-run() { echo '{"prompt":"hi"}' | CLAUDE_PROJECT_DIR="$TD" bash "$TD/.claude/hooks/$RECALL" 2>/dev/null; }
+run() { echo '{}' | CLAUDE_PROJECT_DIR="$TD" bash "$TD/.claude/hooks/$HOOK" 2>/dev/null; }
 set_local() { printf '%s' "$1" > "$TD/.claude/settings.local.json"; }
 clr_local() { rm -f "$TD/.claude/settings.local.json"; }
 
-echo "opt-out guard regression ($RECALL):"
+echo "opt-out guard regression ($HOOK):"
 
 clr_local
-[ "$(run)" = "RECALL_RAN" ] && pass "no settings.local.json → hook runs" \
+[ "$(run)" = "HOOK_RAN" ] && pass "no settings.local.json → hook runs" \
     || fail "no settings.local.json → hook runs"
 
 set_local '{"env":{}}'
-[ "$(run)" = "RECALL_RAN" ] && pass "local file, no disabledHooks → hook runs" \
+[ "$(run)" = "HOOK_RAN" ] && pass "local file, no disabledHooks → hook runs" \
     || fail "local file, no disabledHooks → hook runs"
 
-set_local '{"soul":{"disabledHooks":["UserPromptSubmit-soul-recall"]}}'
+set_local '{"soul":{"disabledHooks":["SessionEnd-soul-save"]}}'
 [ -z "$(run)" ] && pass "basename listed → hook no-ops, empty stdout" \
     || fail "basename listed → hook no-ops, empty stdout"
 
 set_local '{"soul":{"disabledHooks":["SomeOtherHook"]}}'
-[ "$(run)" = "RECALL_RAN" ] && pass "different hook listed → this hook runs" \
+[ "$(run)" = "HOOK_RAN" ] && pass "different hook listed → this hook runs" \
     || fail "different hook listed → this hook runs"
 
 set_local '{"soul":{"disabledHooks":[]}}'
-[ "$(run)" = "RECALL_RAN" ] && pass "empty disabled list → hook runs" \
+[ "$(run)" = "HOOK_RAN" ] && pass "empty disabled list → hook runs" \
     || fail "empty disabled list → hook runs"
 
 set_local '{ this is not valid json'
-[ "$(run)" = "RECALL_RAN" ] && pass "malformed JSON → fail-soft, hook runs" \
+[ "$(run)" = "HOOK_RAN" ] && pass "malformed JSON → fail-soft, hook runs" \
     || fail "malformed JSON → fail-soft, hook runs"
 
 # 'disabledHooks' appears as a substring (grep fast-path fires) but is NOT a real
 # soul.disabledHooks entry → must still run (guards against a false-positive grep gate).
 set_local '{"note":"disabledHooks are neat","soul":{}}'
-[ "$(run)" = "RECALL_RAN" ] && pass "key-substring present but no real entry → hook runs" \
+[ "$(run)" = "HOOK_RAN" ] && pass "key-substring present but no real entry → hook runs" \
     || fail "key-substring present but no real entry → hook runs"
 
 # Every shipped hook must actually carry the guard sentinels (so none is silently
