@@ -21,7 +21,7 @@ This skill is how to write one without leaving damage behind.
 
 ## Before anything: this is not your decision alone
 
-**Ontology direction comes from Rob.** Someone asking you for a property is a
+**Ontology direction comes from the kit's owner.** Someone asking you for a property is a
 proposal, not an instruction. Build first, model after. When the model does
 change, it changes through the guardian seat with a ruling behind it.
 
