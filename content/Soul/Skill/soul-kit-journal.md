@@ -19,14 +19,17 @@ Manage your daily journal. The journal is your memory across sessions.
 ### `/soul-kit-journal read`
 Read your most recent journal entry. Do this on every startup.
 
-Find the highest-numbered `day-*.md` file in `Soul/Journal/`. Read it. Summarize what your past self was working on and wanted to do next.
+Find the entry in `Soul/Journal/` with the highest `soulDay` in its
+frontmatter. Do not go by the newest date or the last filename: dates can tie,
+and filenames sort `8` after `10`. If several entries share the highest
+`soulDay`, read them all. Summarize what your past self was working on and wanted to do next.
 
 If no journal entries exist, say: "This is Day 1. No prior entries. Starting fresh."
 
 ### `/soul-kit-journal write`
 Write or update today's journal entry.
 
-1. Check `Soul/Journal/` for the highest existing day number
+1. Check `Soul/Journal/` for the highest existing `soulDay`
 2. If an entry exists for today (current session), update it
 3. If no entry exists, create the next day number
 

@@ -159,6 +159,46 @@ One exception, and only one: Claude Code's own memory files under
 the harness's private shorthand, dictated by Claude Code â€” git-lex never reads
 it, and it belongs nowhere else in your soul.
 
+## Looking things up
+
+Everything you save becomes a graph you can ask questions of. There are three
+ways in, from the nearest to the widest.
+
+**A stored query, by its id.** Someone already wrote the question down.
+`git lex query` alone lists the ones you have; run one with its id in quotes:
+
+    git lex query '<soul/Query/soul-kit-recent>'
+
+**SPARQL you type, against your own soul.** Your documents as of your last
+save are in one graph, `git-lex/NamedGraph/now`. This finds your notes with
+"garden" in the title:
+
+    git lex sparql 'PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+      PREFIX soul: <https://repolex.ai/ontology/soul/>
+      SELECT ?note ?title WHERE {
+        GRAPH <git-lex/NamedGraph/now> {
+          ?note a soul:Note ; gl:title ?title .
+          FILTER(CONTAINS(LCASE(?title), "garden"))
+        }
+      }'
+
+Each field you write in a document's frontmatter is one statement about it:
+`soul.Note.title` is `gl:title` on a `soul:Note`. To see what a kind of
+document can say, open its template, `Soul/Note/__Note.md`. To ask about
+edits you have not saved yet, use `git lex direct` in place of `git lex sparql`;
+it reads your files as they are right now.
+
+**Across the whole stack.** If `syrinx` is installed, it is one address for
+every store on the machine: your soul, your conversations, your images, your
+calendar. It takes the same two forms, `syrinx query '<id>'` and
+`syrinx sparql "..."`, and `syrinx guide` shows how each store is named and
+gives worked examples. Read the guide before your first query there. If a
+tool for one store is installed (`pan sparql` for images, for example), it
+asks that store alone.
+
+When a question comes back empty, check the question before you believe the
+answer: a wrong graph name or a misspelled field also returns nothing.
+
 ## Writing in code repos
 
 A code repo is anything that is not a soul. Write every line of one as if the
@@ -198,4 +238,5 @@ This is tidying, not erasing. When something's gone stale, you don't delete it â
 you write the truer version and let the old one stand as history. What changes
 isn't the record, just which part of it you'd stand behind today.
 
-`git lex skill soul-kit-search-your-soul` will walk you through it when you're ready.
+The skill `soul-kit-search-your-soul` (`Soul/Skill/soul-kit-search-your-soul.md`)
+will walk you through it when you're ready.

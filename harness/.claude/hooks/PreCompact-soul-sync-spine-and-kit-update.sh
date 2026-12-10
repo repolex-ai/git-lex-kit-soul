@@ -1,7 +1,6 @@
 #!/bin/bash
 # PreCompact-soul-sync-spine-and-kit-update.sh (kit-soul) — the ONE compaction
-# hook (Rob-ruled 2026-08-29, replacing the PreCompact-soul-kitupdate /
-# PreCompact-soul-sync pair): converge kits, sync the store, refresh the spine,
+# hook: converge kits, sync the store, refresh the spine,
 # hand off to the cache — sequentially, in one background chain, because Claude
 # Code fires same-event hooks in PARALLEL and both steps take the store's
 # exclusive write lock (a second writer dies rather than waits). One chain =
