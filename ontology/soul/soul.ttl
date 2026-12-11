@@ -1,11 +1,11 @@
-@prefix git-lex: <https://repolex.ai/ontology/git-lex/> .
-@prefix soul: <https://repolex.ai/ontology/soul/> .
+@prefix git-lex: <https://subtexture.org/ontology/git-lex/> .
+@prefix soul: <https://subtexture.org/ontology/soul/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-<https://repolex.ai/ontology/soul> a owl:Ontology ;
+<https://subtexture.org/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
     owl:versionInfo "0.16.2" .
