@@ -22,7 +22,7 @@ commits (`git lex save --mechanical`).
 SELECT ?doc ?date
 WHERE {
   GRAPH <git-lex/NamedGraph/now> {
-    ?doc <https://repolex.ai/ontology/git-lex/updatedDate> ?date
+    ?doc <https://subtexture.org/ontology/git-lex/updatedDate> ?date
   }
 }
 ORDER BY DESC(?date)
