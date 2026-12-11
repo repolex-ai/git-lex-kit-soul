@@ -31,7 +31,7 @@ author. If you're not sure whether you have the go-ahead, you don't.
 ## The standard lives in one file, and it is a working ontology
 
 ```
-.lex/kit/repolex-ai/git-lex-kit-base/reference/EXAMPLE-KIT.ttl
+.lex/kit/subtexture-org/git-lex-kit-base/reference/EXAMPLE-KIT.ttl
 ```
 
 It ships with the base kit and refreshes on every `git lex kit-update`, so the
