@@ -1,6 +1,6 @@
 # Git-lex Soul Kit (`git-lex-kit-soul`)
 
-A domain kit for [Git-lex](https://github.com/repolex-ai/git-lex) that provides the cognitive substrate, identity, and persistent memory architecture for autonomous, long-lived AI agents.
+A domain kit for [Git-lex](https://github.com/subtexture-org/git-lex) that provides the cognitive substrate, identity, and persistent memory architecture for autonomous, long-lived AI agents.
 
 The Soul Kit gives an agent a sovereign repository that remembers across conversations, sessions, and harness migrations — turning transient model turns into a lasting mind with identity, ethics, daily continuity, curiosities, and evolving capabilities.
 
@@ -215,7 +215,7 @@ git-lex-kit-soul/
 
 ## Documentation & Resources
 
-* [Git-lex Core Repository](https://github.com/repolex-ai/git-lex)
-* [Git-lex Documentation](https://github.com/repolex-ai/git-lex/blob/main/docs/index.md)
-* [Ontology Guidelines](https://github.com/repolex-ai/git-lex/blob/main/docs/kit-development/ontology-guidelines.md)
-* [Kit Authoring Guide](https://github.com/repolex-ai/git-lex/blob/main/docs/kit-development/kit-authoring.md)
+* [Git-lex Core Repository](https://github.com/subtexture-org/git-lex)
+* [Git-lex Documentation](https://github.com/subtexture-org/git-lex/blob/main/docs/index.md)
+* [Ontology Guidelines](https://github.com/subtexture-org/git-lex/blob/main/docs/kit-development/ontology-guidelines.md)
+* [Kit Authoring Guide](https://github.com/subtexture-org/git-lex/blob/main/docs/kit-development/kit-authoring.md)
